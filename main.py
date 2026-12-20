@@ -1,22 +1,22 @@
-"""Field notes from the brief, terrible age without internet."""
+"""When the Wi-Fi dies, diplomacy begins."""
 
-from pathlib import Path
+NEIGHBOR_DIPLOMACY_PLAN = (
+    "When our Wi-Fi dies, we bake cookies, knock next door, "
+    "and negotiate peace terms for their password like it's 1999."
+)
 
-ROUTER_RITUAL = "When the Wi-Fi dies, I restart the router, then wander the house holding my phone up like I'm searching for a signal from the gods."
-SOFT_CAP = 180
 
-
-def perform_the_ritual() -> None:
-    sentence_endings = ROUTER_RITUAL.count(".")
-    if len(ROUTER_RITUAL) > SOFT_CAP or sentence_endings != 1:
-        raise ValueError("must be a single sentence under roughly 180 characters")
-    if "http" in ROUTER_RITUAL or "@" in ROUTER_RITUAL or not ROUTER_RITUAL.endswith("."):
-        raise ValueError("no links or account names, and the sentence must land its period")
-    shrine = Path("/output/entry.txt")
-    shrine.parent.mkdir(parents=True, exist_ok=True)
-    shrine.write_text(ROUTER_RITUAL + "\n", encoding="utf-8")
-    print(ROUTER_RITUAL)
+def enact_backup_plan() -> str:
+    plan = NEIGHBOR_DIPLOMACY_PLAN.strip()
+    if len(plan) > 160:
+        raise ValueError(f"plan too wordy at {len(plan)} chars")
+    if "cookies" not in plan:
+        raise ValueError("diplomacy requires cookie tribute")
+    with open("/output/entry.txt", "w", encoding="utf-8") as treaty:
+        treaty.write(plan + "\n")
+    print(plan)
+    return plan
 
 
 if __name__ == "__main__":
-    perform_the_ritual()
+    enact_backup_plan()
